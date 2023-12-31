@@ -1,0 +1,11 @@
+#pragma once
+#include "Piece.h"
+#include "ChessUtils.h"
+
+class Pawn : public Piece 
+{
+public:
+	Pawn(const std::string& type, const std::string& name, const int row, const int col);
+	~Pawn();
+	bool Move(const int srcRow, const int srcCol, const int dstRow, const int dstCol, char* errorCode) override;
+};

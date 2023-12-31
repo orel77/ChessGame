@@ -5,9 +5,6 @@ Pawn::Pawn(const std::string& type, const std::string& name, const int row, cons
 {
 
 }
-Pawn::~Pawn() {
-
-}
 
 bool Pawn::Move(const int srcRow, const int srcCol, const int dstRow, const int dstCol, char* errorCode)
 {

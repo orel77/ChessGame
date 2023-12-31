@@ -5,9 +5,6 @@ King::King(const std::string& type, const std::string& name, const int row, cons
 {
 
 }
-King::~King() {
-
-}
 
 bool King::Move(const int srcRow, const int srcCol, const int dstRow, const int dstCol, char* errorCode)
 {

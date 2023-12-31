@@ -4,9 +4,6 @@ Knight::Knight(const std::string& type, const std::string& name, const int row, 
 
 }
 
-Knight::~Knight() {
-
-}
 
 bool Knight::Move(const int srcRow, const int srcCol, const int dstRow, const int dstCol, char* errorCode) {
 	return Piece::Move(srcRow, srcCol, dstRow, dstCol, errorCode);

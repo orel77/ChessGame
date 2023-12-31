@@ -97,9 +97,8 @@ Board::Board() {
 		}
 	}
 }
-Board::~Board() {
 
-}
+
 
 void Board::PrintBoard() const {
 	for (int i = 0; i < LENGTH_OF_CHESS_BOARD; i++) {

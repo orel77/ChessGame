@@ -46,14 +46,6 @@ void main() {
 		ChessUtils::GetSrcInputAndDstInputAndParseMsg(positionFromGraphics, srcRow, srcCol, dstRow, dstCol);
 	}
 
-	/*do
-	{
-		if (!Board::board[srcRow][srcCol])
-		{
-			std::cout << "Please do not choose an empty place!" << std::endl;
-			errorCode[0] = char(PipeUtils::PipeErrors::UNKNOWN_MSG);
-		}
-	} while (!Board::board[srcRow][srcCol]);*/
 
 	while (true) {
 
@@ -105,19 +97,6 @@ void main() {
 	std::cout << p.GetHpipe() << std::endl;
 	std::cout << p.GetHpipe() << std::endl;
 
-
-	/*do
-	{
-		std::cout << "Please choose one of your pieces (white pieces only!)" << std::endl;
-		do
-		{
-			ChessUtils::GetSrcInputAndDstInputAndParseMsg(srcPosition, dstPosition, srcRow, srcCol, dstRow, dstCol);
-			if (!Board::board[srcRow][srcCol])
-			{
-				std::cout << "Please do not choose an empty place!" << std::endl;
-			}
-		} while (!Board::board[srcRow][srcCol]);
-	} while (ChessUtils::CheckIfChosenPieceIsWhiteOrBlack(srcRow, srcCol));*/
 
 	while (true) 
 	{

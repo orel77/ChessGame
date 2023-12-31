@@ -11,7 +11,6 @@ public:
 	static Piece* blackKing;
 
 	Board();
-	~Board();
 
 	void PrintBoard() const;
 };

@@ -4,10 +4,7 @@ Queen::Queen(const std::string& type, const std::string& name, const int row, co
 {
 
 }
-Queen::~Queen() 
-{
 
-}
 
 bool Queen::Move(const int srcRow, const int srcCol, const int dstRow, const int dstCol, char* errorCode)
 {

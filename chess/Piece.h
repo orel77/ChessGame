@@ -11,7 +11,6 @@ protected:
 
 public:
 	Piece(const std::string& type, const std::string& name, const int maxSteps, const int row, const int col);
-	~Piece();
 	const std::string& GetName() const;
 	const std::string& GetType() const;
 	const int GetMaxSteps() const;

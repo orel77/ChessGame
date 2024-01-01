@@ -46,6 +46,10 @@ void main() {
 		ChessUtils::GetSrcInputAndDstInputAndParseMsg(positionFromGraphics, srcRow, srcCol, dstRow, dstCol);
 	}
 
+<<<<<<< HEAD
+=======
+
+>>>>>>> f5208bb3f25b584acc4be4d7dda82e67175788ff
 	while (true) {
 
 		if (Board::_board[srcRow][srcCol])
@@ -96,6 +100,10 @@ void main() {
 	std::cout << p.GetHpipe() << std::endl;
 	std::cout << p.GetHpipe() << std::endl;
 
+<<<<<<< HEAD
+=======
+
+>>>>>>> f5208bb3f25b584acc4be4d7dda82e67175788ff
 	while (true) 
 	{
 		if (Board::_board[srcRow][srcCol])

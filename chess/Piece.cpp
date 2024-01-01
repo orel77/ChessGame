@@ -8,9 +8,7 @@ Piece::Piece(const std::string& type, const std::string& name, const int maxStep
 	: _name(name), _type(type), _maxSteps(maxSteps), _col(col), _row(row)
 {
 }
-Piece::~Piece() {
 
-}
 const std::string& Piece::GetName() const {
 	return _name;
 }

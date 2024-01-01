@@ -77,11 +77,11 @@ bool Piece::Move(const int srcRow, const int srcCol, const int dstRow, const int
 	//checking if our move has put chess on the oppent's king.
 	if (islower(_type[0]))
 	{
-		otherKing = Board::whiteKing;
+		otherKing = Board::_whiteKing;
 	}
 	else
 	{
-		otherKing = Board::blackKing;
+		otherKing = Board::_blackKing;
 	}
 	switch (validMove)
 	{

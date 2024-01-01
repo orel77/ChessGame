@@ -20,18 +20,18 @@ bool Pawn::Move(const int srcRow, const int srcCol, const int dstRow, const int 
     }
 
     // Check if the destination square is occupied and the pawn is not moving forward.
-    if (Board::board[dstRow][dstCol] != nullptr && srcCol == dstCol)
+    if (Board::_board[dstRow][dstCol] != nullptr && srcCol == dstCol)
     {
         std::cout << "NOT A VALID MOVEMENT!!!! Pawn cannot capture forward." << std::endl;
         errorCode[0] = char(PipeUtils::PipeErrors::INVALID_ILLEGEAL_MOVEMENT);
         return false;
     }
 
-    // Check if the pawn is capturing diagonally only if it's eating and update the board accordingly.
-    if (std::abs(dstCol - srcCol) == 1 && std::abs(dstRow - srcRow) == 1 && Board::board[dstRow][dstCol] != nullptr)
+    // Check if the pawn is capturing diagonally only if it's eating and update the _board accordingly.
+    if (std::abs(dstCol - srcCol) == 1 && std::abs(dstRow - srcRow) == 1 && Board::_board[dstRow][dstCol] != nullptr)
     {
         // Delete the captured piece and move the pawn to the destination.
-        delete Board::board[dstRow][dstCol];
+        delete Board::_board[dstRow][dstCol];
         ChessUtils::changeSquare(this, srcRow, srcCol, dstRow, dstCol);
         errorCode[0] = char(PipeUtils::PipeErrors::VALID_NOT_CHESS);
         return true;

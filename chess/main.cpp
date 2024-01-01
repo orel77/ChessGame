@@ -12,7 +12,7 @@ void main() {
 	int srcCol;
 	int dstRow;
 	int dstCol;
-	Board board;
+	Board _board;
 	bool turn = false;
 	const char* chessGraphicsExe = "chessGraphics.exe";
 	char compressedBoard[BOARD_LENGTH*BOARD_LENGTH + 2] = { 0 };
@@ -23,7 +23,7 @@ void main() {
 
 	PipeUtils::InstantiatePipe(p);
 
-	board.PrintBoard();
+	_board.PrintBoard();
 	if (turn) {
 		p.sendMessageToGraphics(ChessUtils::CompreseBoard(compressedBoard, '1'));
 	}
@@ -36,7 +36,7 @@ void main() {
 	positionFromGraphics = p.getMessageFromGraphics();
 	ChessUtils::GetSrcInputAndDstInputAndParseMsg(positionFromGraphics, srcRow, srcCol, dstRow, dstCol);
 
-	while (!Board::board[srcRow][srcCol] || ChessUtils::CheckIfChosenPieceIsWhiteOrBlack(srcRow, srcCol)) {
+	while (!Board::_board[srcRow][srcCol] || ChessUtils::CheckIfChosenPieceIsWhiteOrBlack(srcRow, srcCol)) {
 		errorCode[0] = char(PipeUtils::PipeErrors::INVALID_NOT_YOUR_PLAYER);
 		std::cout << "Please choose one of your pieces (white pieces only!)" << std::endl;
 
@@ -46,18 +46,9 @@ void main() {
 		ChessUtils::GetSrcInputAndDstInputAndParseMsg(positionFromGraphics, srcRow, srcCol, dstRow, dstCol);
 	}
 
-	/*do
-	{
-		if (!Board::board[srcRow][srcCol])
-		{
-			std::cout << "Please do not choose an empty place!" << std::endl;
-			errorCode[0] = char(PipeUtils::PipeErrors::UNKNOWN_MSG);
-		}
-	} while (!Board::board[srcRow][srcCol]);*/
-
 	while (true) {
 
-		if (Board::board[srcRow][srcCol])
+		if (Board::_board[srcRow][srcCol])
 		{
 			if (ChessUtils::CheckIfChosenPieceIsWhiteOrBlack(srcRow, srcCol) != turn)
 			{
@@ -68,7 +59,7 @@ void main() {
 			}
 			else
 			{
-				if (Board::board[srcRow][srcCol]->Move(srcRow, srcCol, dstRow, dstCol, errorCode))
+				if (Board::_board[srcRow][srcCol]->Move(srcRow, srcCol, dstRow, dstCol, errorCode))
 				{
 					turn = !turn;
 				}
@@ -78,7 +69,7 @@ void main() {
 					errorCode[0] = char(PipeUtils::PipeErrors::INVALID_ILLEGEAL_MOVEMENT);
 				}
 				p.sendMessageToGraphics(errorCode);
-				board.PrintBoard();
+				_board.PrintBoard();
 			}
 		}
 		else
@@ -105,23 +96,9 @@ void main() {
 	std::cout << p.GetHpipe() << std::endl;
 	std::cout << p.GetHpipe() << std::endl;
 
-
-	/*do
-	{
-		std::cout << "Please choose one of your pieces (white pieces only!)" << std::endl;
-		do
-		{
-			ChessUtils::GetSrcInputAndDstInputAndParseMsg(srcPosition, dstPosition, srcRow, srcCol, dstRow, dstCol);
-			if (!Board::board[srcRow][srcCol])
-			{
-				std::cout << "Please do not choose an empty place!" << std::endl;
-			}
-		} while (!Board::board[srcRow][srcCol]);
-	} while (ChessUtils::CheckIfChosenPieceIsWhiteOrBlack(srcRow, srcCol));*/
-
 	while (true) 
 	{
-		if (Board::board[srcRow][srcCol])
+		if (Board::_board[srcRow][srcCol])
 		{
 			if (ChessUtils::CheckIfChosenPieceIsWhiteOrBlack(srcRow, srcCol) != turn)
 			{
@@ -131,7 +108,7 @@ void main() {
 			}
 			else
 			{
-				if (Board::board[srcRow][srcCol]->Move(srcRow, srcCol, dstRow, dstCol, errorCode))
+				if (Board::_board[srcRow][srcCol]->Move(srcRow, srcCol, dstRow, dstCol, errorCode))
 				{
 					turn = !turn;
 				}
@@ -139,7 +116,7 @@ void main() {
 				{
 					std::cout << "Try again as the same player." << std::endl;
 				}
-				board.PrintBoard();
+				_board.PrintBoard();
 			}
 		}
 		else 

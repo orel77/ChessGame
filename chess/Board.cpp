@@ -10,9 +10,9 @@
 
 #define MAX_STEPS_FOR_ROOK 8
 
-Piece* Board::board[LENGTH_OF_CHESS_BOARD][LENGTH_OF_CHESS_BOARD];
-Piece* Board::whiteKing;
-Piece* Board::blackKing;
+Piece* Board::_board[LENGTH_OF_CHESS_BOARD][LENGTH_OF_CHESS_BOARD];
+Piece* Board::_whiteKing;
+Piece* Board::_blackKing;
 
 
 Board::Board() {
@@ -24,74 +24,74 @@ Board::Board() {
 				switch (j)
 				{
 				case 0:
-					this->board[i][j] = new Rook("R", "Rook", i, j);
+					_board[i][j] = new Rook("R", "Rook", i, j);
 					break;
 				case 1:
-					this->board[i][j] = new Knight("N", "Knight", i, j);
+					_board[i][j] = new Knight("N", "Knight", i, j);
 					break;
 				case 2:
-					this->board[i][j] = new Bishop("B", "Bishop", i, j);
+					_board[i][j] = new Bishop("B", "Bishop", i, j);
 					break;
 				case 3:
-					this->board[i][j] = new Queen("Q", "Queen", i, j);
+					_board[i][j] = new Queen("Q", "Queen", i, j);
 					break;
 				case 4:
-					this->board[i][j] = new King("K", "King", i, j);
-					this->whiteKing = this->board[i][j];
+					_board[i][j] = new King("K", "King", i, j);
+					_whiteKing = _board[i][j];
 					break;
 				case 5:
-					this->board[i][j] = new Bishop("B", "Bishop", i, j);
+					_board[i][j] = new Bishop("B", "Bishop", i, j);
 					break;
 				case 6:
-					this->board[i][j] = new Knight("N", "Knight", i, j);
+					_board[i][j] = new Knight("N", "Knight", i, j);
 					break;
 				case 7:
-					this->board[i][j] = new Rook("R", "Rook", i, j);
+					_board[i][j] = new Rook("R", "Rook", i, j);
 					break;
 				default:
 					break;
 				}
 				break;
 			case 1:
-				this->board[i][j] = new Pawn("P", "Pawn", i, j);
+				_board[i][j] = new Pawn("P", "Pawn", i, j);
 				break;
 			case 6:
-				this->board[i][j] = new Pawn("p", "Pawn", i, j);
+				_board[i][j] = new Pawn("p", "Pawn", i, j);
 				break;
 			case 7:
 				switch (j)
 				{
 				case 0:
-					this->board[i][j] = new Rook("r", "Rook", i, j);
+					_board[i][j] = new Rook("r", "Rook", i, j);
 					break;
 				case 1:
-					this->board[i][j] = new Knight("n", "Knight", i, j);
+					_board[i][j] = new Knight("n", "Knight", i, j);
 					break;
 				case 2:
-					this->board[i][j] = new Bishop("b", "Bishop", i, j);
+					_board[i][j] = new Bishop("b", "Bishop", i, j);
 					break;
 				case 3:
-					this->board[i][j] = new Queen("q", "Queen", i, j);
+					_board[i][j] = new Queen("q", "Queen", i, j);
 					break;
 				case 4:
-					this->board[i][j] = new King("k", "King", i, j);
-					this->blackKing = this->board[i][j];
+					_board[i][j] = new King("k", "King", i, j);
+					_blackKing = _board[i][j];
 					break;
 				case 5:
-					this->board[i][j] = new Bishop("b", "Bishop", i, j);
+					_board[i][j] = new Bishop("b", "Bishop", i, j);
 					break;
 				case 6:
-					this->board[i][j] = new Knight("n", "Knight", i, j);
+					_board[i][j] = new Knight("n", "Knight", i, j);
 					break;
 				case 7:
-					this->board[i][j] = new Rook("r", "Rook", i, j);
+					_board[i][j] = new Rook("r", "Rook", i, j);
 					break;
 				default:
 					break;
 				}
 				break;
 			default:
-				this->board[i][j] = nullptr;
+				_board[i][j] = nullptr;
 				break;
 			}
 		}
@@ -104,13 +104,13 @@ Board::~Board() {
 void Board::PrintBoard() const {
 	for (int i = 0; i < LENGTH_OF_CHESS_BOARD; i++) {
 		for (int j = 0; j < LENGTH_OF_CHESS_BOARD; j++) {
-			if (!this->board[i][j]) {
+			if (!_board[i][j]) {
 				SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), 8);
 				std::cout << "X ";
 				SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), 7);
 			}
 			else {
-				if (islower(this->board[i][j]->GetType()[0]))
+				if (islower(_board[i][j]->GetType()[0]))
 				{
 					SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), 6);
 				}
@@ -118,7 +118,7 @@ void Board::PrintBoard() const {
 				{
 					SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), 15);
 				}
-				std::cout << this->board[i][j]->GetType() << " ";
+				std::cout << _board[i][j]->GetType() << " ";
 				SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), 7);
 			}
 		}

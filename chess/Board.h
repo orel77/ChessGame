@@ -6,9 +6,9 @@
 class Board
 {
 public:
-	static Piece* board[LENGTH_OF_CHESS_BOARD][LENGTH_OF_CHESS_BOARD];
-	static Piece* whiteKing;
-	static Piece* blackKing;
+	static Piece* _board[LENGTH_OF_CHESS_BOARD][LENGTH_OF_CHESS_BOARD];
+	static Piece* _whiteKing;
+	static Piece* _blackKing;
 
 	Board();
 	~Board();
